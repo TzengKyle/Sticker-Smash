@@ -1,8 +1,7 @@
 import { ImageSourcePropType } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated";
-Gesture;
-GestureDetector;
+
 
 type Props = {
   imageSize: number;
@@ -55,7 +54,7 @@ export default function EmojiSticker({ imageSize, stickerSource }: Props) {
     <GestureDetector gesture={drag}>
       <Animated.View style={containerStyle}>
         <GestureDetector gesture={doubleTap}>
-          <Animated.Image source={stickerSource as ImageSourcePropType} resizeMode={"contain"} style={imageStyle} />
+          <Animated.Image source={stickerSource as ImageSourcePropType} resizeMode={"contain"} style={[imageStyle, {top: -350}]} />
         </GestureDetector>
       </Animated.View>
     </GestureDetector>
